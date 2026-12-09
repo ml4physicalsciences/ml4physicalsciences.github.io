@@ -3139,6 +3139,38 @@ table.alt tbody tr td {
 
 }
 
+/* Features: single-list grids (organizers: four per row; steering committee: three per row) */
+
+.features.four,
+.features.three {
+	row-gap: 2em;
+}
+
+.features.four li,
+.features.three li {
+	margin-top: 0;
+}
+
+.features.four li {
+	width: calc(25% - 2em);
+}
+
+@media screen and (max-width: 980px) {
+
+	.features.four li {
+		width: calc(50% - 2em);
+	}
+
+}
+
+@media screen and (max-width: 736px) {
+
+	.features.four li {
+		width: 100%;
+	}
+
+}
+
 /* Statistics */
 
 .statistics {
