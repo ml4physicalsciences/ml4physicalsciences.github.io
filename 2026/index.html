@@ -224,6 +224,7 @@
 
 						<header class="major">
 							<span style="font-size: 23px;"><b>Invited Plenary Talks</b></span><br>
+						</header>
 
 						<ul class="features">
 							<li>
@@ -233,7 +234,7 @@
 							</li>
 
 							<li>
-								<img style="width:9.1em; height:9.1em; object-fit: cover; border-radius: 50%;" src="images/haewon.png"
+								<img style="width:9.1em; border-radius: 50%;" src="images/haewon.png"
 									alt="" />
 								<h3><a href="https://haewonjeong.com">Haewon Jeong</a></br><span class="affiliation">UCSB</span></h3>
 							</li>
@@ -1962,6 +1963,36 @@
 		@media screen and (max-width: 980px) {
 			.features.four-across li {
 				flex-basis: 45%;
+			}
+		}
+
+		/* Headshots: always render as true circles, never stretched */
+		#speakers .features li img,
+		#organizers .features li img {
+			aspect-ratio: 1 / 1;
+			object-fit: cover;
+			height: auto;
+		}
+
+		/* Phones: uniform two-per-row grid so every headshot is the same size
+		   and faces in a row line up regardless of affiliation length */
+		@media screen and (max-width: 736px) {
+			#speakers header.major {
+				margin-bottom: 1.5em;
+			}
+
+			#speakers .features,
+			#organizers .features {
+				align-items: flex-start;
+				justify-content: center;
+			}
+
+			#speakers .features li,
+			#speakers .features.four-across li,
+			#organizers .features li {
+				flex-basis: calc(50% - 20px);
+				width: auto;
+				margin: 10px;
 			}
 		}
 
