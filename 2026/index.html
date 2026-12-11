@@ -218,26 +218,44 @@
 				<div class="spotlight">
 					<div class="content">
 						<header class="major">
-							<h2>Invited Speakers</h2>
+							<h2>Speakers</h2>
 						</header>
 
-						<header class="major">
-							<span style="font-size: 23px;"><b>Invited Plenary Talks</b></span><br>
-						</header>
+						<div class="talk-groups">
+							<div class="talk-group talk-group-overview">
+								<header class="major">
+									<span style="font-size: 23px;"><b>Overview Talk</b></span><br>
+								</header>
 
-						<ul class="features">
-							<li>
-								<img style="width:9.1em; border-radius: 50%;" src="images/agw.jpeg"
-									alt="" />
-								<h3><a href="https://cims.nyu.edu/~andrewgw/">Andrew Gordon Wilson</a></br><span class="affiliation">NYU</span></h3>
-							</li>
+								<ul class="features">
+									<li>
+										<img style="width:9.1em; border-radius: 50%;" src="images/thais.jpg"
+											alt="" />
+										<h3><a href="https://www.hunter.cuny.edu/people/savannah-thais/">Savannah Thais</a></br><span class="affiliation">Hunter College / CUNY</span></h3>
+									</li>
+								</ul>
+							</div>
 
-							<li>
-								<img style="width:9.1em; border-radius: 50%;" src="images/haewon.png"
-									alt="" />
-								<h3><a href="https://haewonjeong.com">Haewon Jeong</a></br><span class="affiliation">UCSB</span></h3>
-							</li>
-						</ul>
+							<div class="talk-group talk-group-plenary">
+								<header class="major">
+									<span style="font-size: 23px;"><b>Invited Plenary Talks</b></span><br>
+								</header>
+
+								<ul class="features">
+									<li>
+										<img style="width:9.1em; border-radius: 50%;" src="images/agw.jpeg"
+											alt="" />
+										<h3><a href="https://cims.nyu.edu/~andrewgw/">Andrew Gordon Wilson</a></br><span class="affiliation">NYU</span></h3>
+									</li>
+
+									<li>
+										<img style="width:9.1em; border-radius: 50%;" src="images/haewon.png"
+											alt="" />
+										<h3><a href="https://haewonjeong.com">Haewon Jeong</a></br><span class="affiliation">UCSB</span></h3>
+									</li>
+								</ul>
+							</div>
+						</div>
 
 						<header class="major">
 							<span style="font-size: 23px;"><b>Panel Discussion:</b> The State-of-the-Art of Theoretical Physics for AI</span><br>
@@ -362,7 +380,7 @@
 									<tr style="background-color: #FFFFFF;">
 										<td>8:45am - 9:10am</td>
 										<td>
-											<b>Overview Talk</b>
+											<b>Overview Talk: Savannah Thais</b>
 										</td>
 									</tr>
 									<tr style="background-color: #FFFFFF;">
@@ -1989,6 +2007,58 @@
 
 		.features.four-across {
 			align-items: flex-start;
+		}
+
+		/* Overview talk + plenary talks shown side by side as two labeled groups */
+		.talk-groups {
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			gap: 2em;
+		}
+
+		.talk-group-overview {
+			flex: 1;
+		}
+
+		.talk-group-plenary {
+			flex: 2;
+			position: relative;
+			padding-left: 2em;
+		}
+
+		/* Short divider between the overview and plenary groups */
+		.talk-group-plenary::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 2.5%;
+			height: 75%;
+			border-left: solid 1px rgba(0, 0, 0, 0.15);
+		}
+
+		.talk-group .features li {
+			flex-basis: 45%;
+		}
+
+		.talk-group-overview .features li {
+			flex-basis: 90%;
+		}
+
+		@media screen and (max-width: 736px) {
+			.talk-groups {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 0;
+			}
+
+			.talk-group-plenary {
+				padding-left: 0;
+			}
+
+			.talk-group-plenary::before {
+				display: none;
+			}
 		}
 
 		.features.four-across li {
